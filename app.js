@@ -26,6 +26,7 @@ const copy = {
   es: {
     officialBadge:'Formulario oficial', title:'Solicitud de Servicio', coverage:'Oasis Air Cleaner Services LLC · Área Metropolitana',
     changeLanguage:'Cambiar idioma', introTitle:'Solicita tu servicio en pocos pasos.', introText:'Completa la información y envía primero el cuestionario por WhatsApp. Al regresar, podrás seleccionar la fecha.',
+    referralQuestion:"¿Cómo se enteró de nosotros?", referralSocial:"Redes sociales", referralFriend:"Un amigo", referralFamily:"Un familiar", referralGoogle:"Google",
     clientData:'Datos del cliente', fullName:'Nombre y apellido', fullNamePlaceholder:'Ej. Juan Pérez', phone:'Número de teléfono', town:'Pueblo', select:'Seleccione',
     address:'Dirección completa', addressPlaceholder:'Calle/carretera, número, urbanización o condominio', location:'Enlace de ubicación o coordenadas',
     locationPlaceholder:'Ej. enlace de Google Maps o 18.123456, -66.123456', access:'Apartamento, acceso o referencia', accessPlaceholder:'Ej. Apt. 7, portón, edificio, referencia',
@@ -68,6 +69,7 @@ const copy = {
   en: {
     officialBadge:'Official form', title:'Service Request', coverage:'Oasis Air Cleaner Services LLC · Metropolitan Area',
     changeLanguage:'Change language', introTitle:'Request your service in a few steps.', introText:'Complete the information and send the questionnaire through WhatsApp first. When you return, you can select the appointment date.',
+    referralQuestion:"How did you hear about us?", referralSocial:"Social media", referralFriend:"A friend", referralFamily:"A family member", referralGoogle:"Google",
     clientData:'Customer information', fullName:'Full name', fullNamePlaceholder:'Example: John Smith', phone:'Phone number', town:'Municipality', select:'Select',
     address:'Complete address', addressPlaceholder:'Street/road, number, neighborhood or condominium', location:'Location link or coordinates',
     locationPlaceholder:'Example: Google Maps link or 18.123456, -66.123456', access:'Apartment, access instructions, or reference', accessPlaceholder:'Example: Apt. 7, gate, building, landmark',
@@ -282,7 +284,7 @@ function dataObject() {
 function labelize(key) {
   const keys = {
     name:'client', phone:'phone', town:'town', address:'address', location:'location', access:'access', property:'property',
-    existing:'existing', service:'service', equipment:'equipment', quantity:'quantity', btu:'capacity', turns_on:'turnsOnShort',
+    existing:'existing', referral_source:'referralQuestion', service:'service', equipment:'equipment', quantity:'quantity', btu:'capacity', turns_on:'turnsOnShort',
     cooling:'coolingShort', error_code:'errorShort', problem:'problemShort', working:'workingShort', has_unit:'hasUnitShort',
     voltage:'voltage', install_type:'installTypeShort', same_property:'samePropertyShort', details:'details'
   };
@@ -298,6 +300,7 @@ function displayValue(key, value) {
   const valueKeys = {
     yes:'yes', no:'no', house:'house', apartment:'apartment', condominium:'condominium', office:'office', business:'business',
     other:'other', miniSplit:'miniSplit', floorCeiling:'floorCeiling', wallPack:'wallPack', central:'centralUnit', unknown:'notSure',
+    social_media:'referralSocial', friend:'referralFriend', family:'referralFamily', google:'referralGoogle',
     little:'littleCooling', new:'newInstall', replacement:'replacement'
   };
   if (key === 'service') return serviceName(value);
