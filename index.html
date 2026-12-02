@@ -70,6 +70,13 @@
           <label><span data-i18n="existingClient">¿Ya es cliente de Oasis?</span><select name="existing" required>
             <option value="" data-i18n="select">Seleccione</option><option value="yes" data-i18n="yes">Sí</option><option value="no" data-i18n="firstVisit">No, sería mi primera visita</option>
           </select></label>
+          <label><span data-i18n="referralQuestion">¿Cómo se enteró de nosotros?</span> <span class="optional" data-i18n="optional">(opcional)</span><select name="referral_source">
+            <option value="" data-i18n="select">Seleccione</option>
+            <option value="social_media" data-i18n="referralSocial">Redes sociales</option>
+            <option value="friend" data-i18n="referralFriend">Un amigo</option>
+            <option value="family" data-i18n="referralFamily">Un familiar</option>
+            <option value="google" data-i18n="referralGoogle">Google</option>
+          </select></label>
         </section>
 
         <section class="step" data-step="2">
@@ -147,6 +154,6 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261202"></script>
 </body>
 </html>
