@@ -397,6 +397,8 @@ form.addEventListener('submit', function(event) {
     .filter(function(entry) { return entry[1] && entry[0] !== 'confirm'; })
     .forEach(function(entry) { lines.push('*' + labelize(entry[0]) + ':* ' + displayValue(entry[0], entry[1])); });
 
+  lines.push('', 'OASIS/NEXUS v1');
+
   if (isNewClient) {
     lines.push('', '*' + tr('depositWarning') + '*');
     lines.push(tr('depositInstruction'));
