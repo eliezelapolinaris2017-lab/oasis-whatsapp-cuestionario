@@ -56,6 +56,27 @@
         <section class="step active" data-step="1">
           <h2 data-i18n="clientData">Datos del cliente</h2>
           <label><span data-i18n="fullName">Nombre y apellido</span><input type="text" name="name" required autocomplete="name" data-i18n-placeholder="fullNamePlaceholder" placeholder="Ej. Juan Pérez" /></label>
+        </section>
+        <section class="step" data-step="rewards">
+          <div style="border-radius:18px;background:#073c4b;color:#fff;padding:20px;margin:8px 0 18px">
+            <p style="font-weight:800;letter-spacing:.12em;color:#9ce6db;margin:0">OASIS REWARDS</p>
+            <h2 style="color:white" data-i18n="rewardsTitle">Tu lealtad tiene recompensa</h2>
+            <p data-i18n="rewardsIntro">Conviértete en cliente de Oasis y disfruta de precios preferenciales en mantenimiento de mini splits.</p>
+            <div style="display:grid;gap:12px">
+              <div style="border:1px solid #74b5bc;border-radius:12px;padding:12px"><strong data-i18n="rewardsFirst">Primera visita</strong><br>12,000–18,000 BTU: <strong>$60</strong><br>24,000–36,000 BTU: <strong>$75</strong></div>
+              <div style="border:1px solid #74b5bc;border-radius:12px;padding:12px"><strong data-i18n="rewardsSecond">Segunda visita</strong><br><strong style="font-size:24px">$55</strong> <span data-i18n="rewardsUnit">por unidad</span><br>12,000–36,000 BTU</div>
+              <div style="border-radius:12px;padding:14px;background:#e6f7e9;color:#064b38"><strong data-i18n="rewardsThird">Tercera visita · GOLD VIP</strong><br><strong style="font-size:32px">$45</strong> <span data-i18n="rewardsLifetime">por unidad, de por vida</span><br>12,000–36,000 BTU</div>
+            </div>
+            <p style="font-size:14px;margin-bottom:0" data-i18n="rewardsTerms">Para conservar los beneficios debes realizar tus mantenimientos preventivos programados con Oasis cada seis meses. Sin mensualidades.</p>
+          </div>
+          <label><span data-i18n="rewardsQuestion">¿Deseas participar en Oasis Rewards?</span><select name="oasis_rewards" required>
+            <option value="" data-i18n="select">Seleccione</option>
+            <option value="yes" data-i18n="rewardsYes">Sí, acepto las condiciones y deseo participar</option>
+            <option value="no" data-i18n="rewardsNo">No por ahora, continuar con mi solicitud</option>
+          </select></label>
+        </section>
+        <section class="step" data-step="contact">
+          <h2 data-i18n="clientData">Datos del cliente</h2>
           <label><span data-i18n="phone">Número de teléfono</span><input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="787-000-0000" /></label>
           <label><span data-i18n="town">Pueblo</span><select name="town" required>
             <option value="" data-i18n="select">Seleccione</option>
@@ -154,6 +175,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261206"></script>
+  <script src="app.js?v=20261207-rewards"></script>
 </body>
 </html>
