@@ -24,6 +24,7 @@ const cancelWhatsAppBtn = document.getElementById('cancelWhatsAppBtn');
 
 const copy = {
   es: {
+    rewardsTitle:'Tu lealtad tiene recompensa', rewardsIntro:'Conviértete en cliente de Oasis y disfruta de precios preferenciales en mantenimiento de mini splits.', rewardsFirst:'Primera visita', rewardsSecond:'Segunda visita', rewardsThird:'Tercera visita · GOLD VIP', rewardsUnit:'por unidad', rewardsLifetime:'por unidad, de por vida', rewardsTerms:'Para conservar los beneficios debes realizar tus mantenimientos preventivos programados con Oasis cada seis meses. Sin mensualidades.', rewardsQuestion:'¿Deseas participar en Oasis Rewards?', rewardsYes:'Sí, acepto las condiciones y deseo participar', rewardsNo:'No por ahora, continuar con mi solicitud', rewardsField:'Oasis Rewards',
     officialBadge:'Formulario oficial', title:'Solicitud de Servicio', coverage:'Oasis Air Cleaner Services LLC · Área Metropolitana',
     changeLanguage:'Cambiar idioma', introTitle:'Solicita tu servicio en pocos pasos.', introText:'Completa la información y envía primero el cuestionario por WhatsApp. Al regresar, podrás seleccionar la fecha.',
     referralQuestion:"¿Cómo se enteró de nosotros?", referralSocial:"Redes sociales", referralFriend:"Un amigo", referralFamily:"Un familiar", referralGoogle:"Google",
@@ -67,6 +68,7 @@ const copy = {
     sentFromForm:'Cuestionario completado y enviado a Oasis.'
   },
   en: {
+    rewardsTitle:'Your loyalty pays off', rewardsIntro:'Become an Oasis customer and enjoy preferred mini-split maintenance rates.', rewardsFirst:'First visit', rewardsSecond:'Second visit', rewardsThird:'Third visit · GOLD VIP', rewardsUnit:'per unit', rewardsLifetime:'per unit, for life', rewardsTerms:'To retain your benefits, complete scheduled preventive maintenance with Oasis every six months. No monthly fees.', rewardsQuestion:'Would you like to join Oasis Rewards?', rewardsYes:'Yes, I accept the terms and wish to join', rewardsNo:'Not now, continue my request', rewardsField:'Oasis Rewards',
     officialBadge:'Official form', title:'Service Request', coverage:'Oasis Air Cleaner Services LLC · Metropolitan Area',
     changeLanguage:'Change language', introTitle:'Request your service in a few steps.', introText:'Complete the information and send the questionnaire through WhatsApp first. When you return, you can select the appointment date.',
     referralQuestion:"How did you hear about us?", referralSocial:"Social media", referralFriend:"A friend", referralFamily:"A family member", referralGoogle:"Google",
@@ -134,7 +136,7 @@ function applyLanguage() {
   progressWrap.setAttribute('aria-label', lang === 'es' ? 'Progreso del formulario' : 'Form progress');
   depositPolicyScroll.setAttribute('aria-label', lang === 'es' ? 'Política de depósito obligatorio' : 'Mandatory deposit policy');
   policyReadStatus.textContent = policyRead ? tr('policyRead') : tr('policyScroll');
-  if (serviceInput.value && current >= 2) renderDynamic();
+  if (serviceInput.value && current >= 4) renderDynamic();
   updateUI();
 }
 
@@ -230,21 +232,21 @@ function validateStep() {
       return false;
     }
   }
-  if (current === 0) {
+  if (current === 2) {
     const phone = form.elements.phone.value.replace(/\D/g, '');
     if (phone.length < 10) {
       addError(form.elements.phone, tr('invalidPhone'));
       return false;
     }
   }
-  if (current === 1 && !serviceInput.value) {
+  if (current === 3 && !serviceInput.value) {
     const err = document.createElement('div');
     err.className = 'error';
     err.textContent = tr('chooseService');
     document.getElementById('serviceChoices').after(err);
     return false;
   }
-  if (current === 3 && serviceInput.value === 'maintenance' && form.elements.working && form.elements.working.value === 'no') {
+  if (current === 5 && serviceInput.value === 'maintenance' && form.elements.working && form.elements.working.value === 'no') {
     addError(form.elements.working, tr('maintenanceBlocked'));
     return false;
   }
@@ -262,8 +264,8 @@ function updateUI() {
 
 nextBtn.addEventListener('click', function() {
   if (!validateStep()) return;
-  if (current === 1) renderDynamic();
-  if (current === 3) buildSummary();
+  if (current === 3) renderDynamic();
+  if (current === 5) buildSummary();
   current++;
   updateUI();
   window.scrollTo({top:0, behavior:'smooth'});
@@ -283,7 +285,7 @@ function dataObject() {
 
 function labelize(key) {
   const keys = {
-    name:'client', phone:'phone', town:'town', address:'address', location:'location', access:'access', property:'property',
+    oasis_rewards:'rewardsField', name:'client', phone:'phone', town:'town', address:'address', location:'location', access:'access', property:'property',
     existing:'existing', referral_source:'referralQuestion', service:'service', equipment:'equipment', quantity:'quantity', btu:'capacity', turns_on:'turnsOnShort',
     cooling:'coolingShort', error_code:'errorShort', problem:'problemShort', working:'workingShort', has_unit:'hasUnitShort',
     voltage:'voltage', install_type:'installTypeShort', same_property:'samePropertyShort', details:'details'
@@ -303,6 +305,7 @@ function displayValue(key, value) {
     social_media:'referralSocial', friend:'referralFriend', family:'referralFamily', google:'referralGoogle',
     little:'littleCooling', new:'newInstall', replacement:'replacement'
   };
+  if (key === 'oasis_rewards') return value === 'yes' ? tr('rewardsYes') : tr('rewardsNo');
   if (key === 'service') return serviceName(value);
   if (key === 'voltage' && value === '110') return '110/115V';
   if (key === 'voltage' && value === '220') return '208/220V';
